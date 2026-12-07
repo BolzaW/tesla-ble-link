@@ -1,0 +1,35 @@
+# Exemple de configuration pour tesla-ble-link
+# Copier vers /etc/tesla-ble-link/tesla-ble-link.toml et adapter les valeurs.
+
+[general]
+log_level = "info"           # debug | info | warn | error
+log_format = "text"          # text | json
+
+[ble]
+vin = "LRW3E7FA1MC000000"    # VIN Tesla à 17 caractères
+# Note Phase 0 : sur Raspberry Pi, éviter le Wi-Fi 2,4 GHz avec hci0 intégré
+# (utiliser Wi-Fi 5 GHz, Ethernet, ou un dongle USB Bluetooth dédié sur hci1).
+adapter = "hci0"
+private_key_path = "/etc/tesla-ble-link/private.pem"
+command_timeout_sec = 10
+idle_disconnect_sec = 15
+
+[polling]
+vcsec_interval_sec = 60          # Interrogé sans réveiller la voiture
+infotainment_interval_sec = 60   # Uniquement si la voiture est éveillée
+charging_interval_sec = 20       # Cadence pendant une charge active
+away_interval_sec = 120          # Quand le véhicule est hors de portée BLE
+wake_on_command = false          # Sécurité : ne réveille que sur commande wake explicite
+
+[mqtt]
+broker = "tcp://192.168.1.10:1883"
+username = "mqtt_user"
+password = "mqtt_password"
+base_topic = "tesla-ble-link"
+ha_discovery = true
+ha_discovery_prefix = "homeassistant"
+allow_unlock = false             # Sécurité : autoriser le déverrouillage via MQTT (désactivé par défaut)
+
+[http]
+enabled = true
+listen = "0.0.0.0:8088"

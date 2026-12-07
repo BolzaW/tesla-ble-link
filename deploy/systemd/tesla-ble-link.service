@@ -1,0 +1,33 @@
+[Unit]
+Description=tesla-ble-link — Tesla BLE to MQTT/EVCC/HTTP Gateway
+Documentation=https://github.com/BolzaW/tesla-ble-link
+After=network-online.target bluetooth.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=tesla-ble-link
+Group=tesla-ble-link
+ExecStart=/usr/local/bin/tesla-ble-link serve -config /etc/tesla-ble-link/tesla-ble-link.toml
+Restart=on-failure
+RestartSec=10s
+
+# Permissions minimales requises pour les sockets HCI bruts (sans root)
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN
+
+# Durcissement systemd & compatibilité OverlayFS (aucune écriture disque)
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictNamespaces=true
+LockPersonality=true
+MemoryDenyWriteExecute=true
+ReadOnlyPaths=/etc/tesla-ble-link
+
+[Install]
+WantedBy=multi-user.target
