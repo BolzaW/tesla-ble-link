@@ -3,7 +3,7 @@ module github.com/BolzaW/tesla-ble-link
 go 1.27.4
 
 require (
-	github.com/BurntSushi/toml v0.3.1
+	github.com/BurntSushi/toml v1.6.0
 	github.com/eclipse/paho.mqtt.golang v1.5.2
 	github.com/go-ble/ble v0.0.0-20240122180141-8c5522f54333
 	github.com/teslamotors/vehicle-command v0.4.1
