@@ -82,4 +82,5 @@ make build-all   # Génère dist/tesla-ble-link-linux-{arm64,armv7,amd64} + SHA2
 
 ## Licence
 
-[MIT](LICENSE)
+Ce projet est distribué sous licence [MIT](LICENSE).
+Voir [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) pour la liste des bibliothèques tierces embarquées et les remerciements (dont l'inspiration issue de [PedroKTFC/esphome-tesla-ble](https://github.com/PedroKTFC/esphome-tesla-ble) sur la gestion de la veille BLE).

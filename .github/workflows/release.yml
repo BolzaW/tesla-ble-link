@@ -52,5 +52,7 @@ jobs:
             dist/tesla-ble-link-linux-amd64
             dist/SHA256SUMS
             install.sh
+            LICENSE
+            THIRD_PARTY_LICENSES.md
             deploy/tesla-ble-link.toml.example
             deploy/systemd/tesla-ble-link.service
