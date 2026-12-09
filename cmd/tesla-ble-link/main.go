@@ -32,7 +32,7 @@ import (
 	vcvehicle "github.com/teslamotors/vehicle-command/pkg/vehicle"
 )
 
-var version = "0.1.0"
+var version = "0.2.0-dev"
 
 func main() {
 	if err := run(os.Args[1:], os.Stdout, os.Stderr); err != nil {
