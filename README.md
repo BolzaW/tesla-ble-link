@@ -25,20 +25,28 @@ Passerelle Linux autonome écrite en **Go pur (`CGO_ENABLED=0`)** reliant un vé
 
 ---
 
-## Démarrage rapide
+## Installation rapide (one-liner)
+
+Tout est installé proprement dans **`/opt/tesla-ble-link`** (binaire, configuration, clés) + l'unité `systemd` `/etc/systemd/system/tesla-ble-link.service` :
 
 ```bash
-# 1. Générer la paire de clés ECDSA P-256
-tesla-ble-link keygen -private /etc/tesla-ble-link/private.pem -public /etc/tesla-ble-link/public.pem
+# Depuis GitHub Releases (détection automatique arm64/armv7/amd64 + SHA256)
+curl -fsSL https://raw.githubusercontent.com/BolzaW/tesla-ble-link/main/install.sh | sudo bash
 
-# 2. Appairer la clé dans le véhicule (carte NFC sur console centrale)
-sudo tesla-ble-link pair -vin <VIN> -adapter hci0 -key /etc/tesla-ble-link/public.pem
+# Ou en local si le binaire est déjà à côté du script (ou dans ./dist/)
+sudo ./install.sh
 
-# 3. Vérifier l'authentification VCSEC (sans réveiller la voiture)
-sudo tesla-ble-link status -vin <VIN> -adapter hci0 -key /etc/tesla-ble-link/private.pem
+# Désinstallation complète
+curl -fsSL https://raw.githubusercontent.com/BolzaW/tesla-ble-link/main/install.sh | sudo bash -s -- --uninstall
+```
 
-# 4. Lancer le démon
-tesla-ble-link serve -config /etc/tesla-ble-link/tesla-ble-link.toml
+Ensuite, éditez `/opt/tesla-ble-link/tesla-ble-link.toml`, appairez votre clé et démarrez le service :
+
+```bash
+sudo nano /opt/tesla-ble-link/tesla-ble-link.toml
+sudo /opt/tesla-ble-link/tesla-ble-link pair -config /opt/tesla-ble-link/tesla-ble-link.toml -key /opt/tesla-ble-link/public.pem -timeout 2m
+sudo /opt/tesla-ble-link/tesla-ble-link status -config /opt/tesla-ble-link/tesla-ble-link.toml
+sudo systemctl start tesla-ble-link
 ```
 
 ---

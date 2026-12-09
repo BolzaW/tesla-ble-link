@@ -20,39 +20,36 @@ Choisissez **obligatoirement** l'une des trois options suivantes :
 
 ---
 
-## 2. Installation du binaire & des permissions sans `root`
+## 2. Installation automatique (recommandée)
 
-1. Copiez le binaire correspondant à l'architecture du Pi (`uname -m` : `aarch64` → `arm64`, `armv7l` → `armv7`) :
-   ```bash
-   sudo install -m 0755 tesla-ble-link-linux-arm64 /usr/local/bin/tesla-ble-link
-   ```
-2. Créez l'utilisateur système dédié (sans login) :
-   ```bash
-   sudo useradd --system --no-create-home --shell /usr/sbin/nologin tesla-ble-link
-   ```
-3. Accordez les capabilities Linux nécessaires aux sockets HCI bruts :
-   ```bash
-   sudo setcap 'cap_net_raw,cap_net_admin+eip' /usr/local/bin/tesla-ble-link
-   ```
+Le script [install.sh](../install.sh) installe **tout dans `/opt/tesla-ble-link`** (binaire, configuration, clés) + l'unité `systemd`, configure l'utilisateur système `tesla-ble-link` et applique `setcap` :
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/BolzaW/tesla-ble-link/main/install.sh | sudo bash
+```
+
+*(Pour désinstaller proprement : `curl -fsSL https://raw.githubusercontent.com/BolzaW/tesla-ble-link/main/install.sh | sudo bash -s -- --uninstall`.)*
 
 ---
 
-## 3. Configuration & clés sur la partition persistante
+## 3. Installation manuelle (référence)
 
-1. Copiez l'exemple de configuration et adaptez-le :
+1. Créez l'utilisateur système dédié et le répertoire unique `/opt/tesla-ble-link` :
    ```bash
-   sudo mkdir -p /etc/tesla-ble-link
-   sudo cp deploy/tesla-ble-link.toml.example /etc/tesla-ble-link/tesla-ble-link.toml
-   sudo nano /etc/tesla-ble-link/tesla-ble-link.toml
+   sudo useradd --system --no-create-home --shell /usr/sbin/nologin tesla-ble-link
+   sudo mkdir -p /opt/tesla-ble-link
+   sudo install -m 0755 tesla-ble-link-linux-arm64 /opt/tesla-ble-link/tesla-ble-link
+   sudo setcap 'cap_net_raw,cap_net_admin+eip' /opt/tesla-ble-link/tesla-ble-link
    ```
-2. Générez et appairez vos clés en suivant [PAIRING_GUIDE.md](PAIRING_GUIDE.md), puis verrouillez les permissions :
+2. Copiez la configuration et générez les clés (voir [PAIRING_GUIDE.md](PAIRING_GUIDE.md)), puis verrouillez les permissions :
    ```bash
-   sudo chown -R root:tesla-ble-link /etc/tesla-ble-link
-   sudo chmod 0750 /etc/tesla-ble-link
-   sudo chmod 0640 /etc/tesla-ble-link/tesla-ble-link.toml
-   sudo chmod 0640 /etc/tesla-ble-link/private.pem
+   sudo cp deploy/tesla-ble-link.toml.example /opt/tesla-ble-link/tesla-ble-link.toml
+   sudo nano /opt/tesla-ble-link/tesla-ble-link.toml
+   sudo chown -R root:tesla-ble-link /opt/tesla-ble-link
+   sudo chmod 0750 /opt/tesla-ble-link
+   sudo chmod 0640 /opt/tesla-ble-link/tesla-ble-link.toml /opt/tesla-ble-link/private.pem
    ```
-   *(En fonctionnement nominal, `tesla-ble-link` ne fait **aucune écriture** dans `/etc/tesla-ble-link` : il est 100 % compatible avec `ReadOnlyPaths=/etc/tesla-ble-link` et OverlayFS.)*
+   *(En fonctionnement nominal, `tesla-ble-link` ne fait **aucune écriture** dans `/opt/tesla-ble-link` : il est 100 % compatible avec `ReadOnlyPaths=/opt/tesla-ble-link` et OverlayFS.)*
 
 ---
 

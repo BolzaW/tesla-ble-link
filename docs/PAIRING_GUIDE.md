@@ -17,10 +17,10 @@ Ce guide explique comment générer la paire de clés ECDSA P-256 et l'enregistr
 Sur le Raspberry Pi (sur la partition persistante, avant d'activer OverlayFS) :
 
 ```bash
-sudo mkdir -p /etc/tesla-ble-link
-sudo tesla-ble-link keygen \
-  -private /etc/tesla-ble-link/private.pem \
-  -public /etc/tesla-ble-link/public.pem
+sudo mkdir -p /opt/tesla-ble-link
+sudo /opt/tesla-ble-link/tesla-ble-link keygen \
+  -private /opt/tesla-ble-link/private.pem \
+  -public /opt/tesla-ble-link/public.pem
 ```
 
 - `private.pem` est créée en permissions **`0600`** : ne la partagez jamais.
@@ -34,10 +34,10 @@ sudo tesla-ble-link keygen \
 2. Depuis le Raspberry Pi, envoyez `add-key-request` (vous pouvez préfixer par `sleep 30 &&` si vous lancez la commande à distance depuis la maison pour avoir le temps d'arriver dans la voiture) :
 
 ```bash
-sudo tesla-ble-link pair \
+sudo /opt/tesla-ble-link/tesla-ble-link pair \
   -vin <VOTRE_VIN_17_CARACTERES> \
   -adapter hci0 \
-  -key /etc/tesla-ble-link/public.pem \
+  -key /opt/tesla-ble-link/public.pem \
   -role owner \
   -timeout 2m
 ```
@@ -62,10 +62,10 @@ sudo tesla-ble-link pair \
 Vérifiez immédiatement depuis le Raspberry Pi que la clé est reconnue par le véhicule **sans réveiller l'Infotainment** :
 
 ```bash
-sudo tesla-ble-link status \
+sudo /opt/tesla-ble-link/tesla-ble-link status \
   -vin <VOTRE_VIN_17_CARACTERES> \
   -adapter hci0 \
-  -key /etc/tesla-ble-link/private.pem
+  -key /opt/tesla-ble-link/private.pem
 ```
 
 Sortie attendue :

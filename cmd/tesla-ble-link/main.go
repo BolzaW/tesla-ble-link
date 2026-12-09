@@ -401,7 +401,7 @@ func runStatus(args []string, stdout, stderr io.Writer) error {
 func runServe(args []string, stdout, stderr io.Writer) error {
 	fs := flag.NewFlagSet("serve", flag.ContinueOnError)
 	fs.SetOutput(stderr)
-	cfgPath := fs.String("config", "/etc/tesla-ble-link/tesla-ble-link.toml", "Chemin du fichier de configuration TOML")
+	cfgPath := fs.String("config", "/opt/tesla-ble-link/tesla-ble-link.toml", "Chemin du fichier de configuration TOML")
 	logLevelOverride := fs.String("log-level", "", "Surcharge du niveau de log (debug|info|warn|error)")
 	logFormatOverride := fs.String("log-format", "", "Surcharge du format de log (text|json)")
 

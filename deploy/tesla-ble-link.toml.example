@@ -1,5 +1,5 @@
 # Exemple de configuration pour tesla-ble-link
-# Copier vers /etc/tesla-ble-link/tesla-ble-link.toml et adapter les valeurs.
+# Copier vers /opt/tesla-ble-link/tesla-ble-link.toml et adapter les valeurs.
 
 [general]
 log_level = "info"           # debug | info | warn | error
@@ -10,7 +10,7 @@ vin = "LRW3E7FA1MC000000"    # VIN Tesla à 17 caractères
 # Note Phase 0 : sur Raspberry Pi, éviter le Wi-Fi 2,4 GHz avec hci0 intégré
 # (utiliser Wi-Fi 5 GHz, Ethernet, ou un dongle USB Bluetooth dédié sur hci1).
 adapter = "hci0"
-private_key_path = "/etc/tesla-ble-link/private.pem"
+private_key_path = "/opt/tesla-ble-link/private.pem"
 command_timeout_sec = 10
 idle_disconnect_sec = 15
 

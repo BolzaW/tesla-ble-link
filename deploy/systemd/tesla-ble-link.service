@@ -8,7 +8,8 @@ Wants=network-online.target
 Type=simple
 User=tesla-ble-link
 Group=tesla-ble-link
-ExecStart=/usr/local/bin/tesla-ble-link serve -config /etc/tesla-ble-link/tesla-ble-link.toml
+WorkingDirectory=/opt/tesla-ble-link
+ExecStart=/opt/tesla-ble-link/tesla-ble-link serve -config /opt/tesla-ble-link/tesla-ble-link.toml
 Restart=on-failure
 RestartSec=10s
 
@@ -27,7 +28,7 @@ ProtectControlGroups=true
 RestrictNamespaces=true
 LockPersonality=true
 MemoryDenyWriteExecute=true
-ReadOnlyPaths=/etc/tesla-ble-link
+ReadOnlyPaths=/opt/tesla-ble-link
 
 [Install]
 WantedBy=multi-user.target

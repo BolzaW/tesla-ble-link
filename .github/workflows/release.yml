@@ -4,6 +4,12 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
+    inputs:
+      tag_name:
+        description: "Release tag (optional, defaults to ref_name)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -27,7 +33,7 @@ jobs:
 
       - name: Build release binaries
         env:
-          VERSION: ${{ github.ref_name }}
+          VERSION: ${{ github.event.inputs.tag_name || github.ref_name }}
         run: |
           mkdir -p dist
           CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -ldflags="-s -w -X main.version=${VERSION}" -o dist/tesla-ble-link-linux-arm64 ./cmd/tesla-ble-link
@@ -38,11 +44,13 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ github.event.inputs.tag_name || github.ref_name }}
           generate_release_notes: true
           files: |
             dist/tesla-ble-link-linux-arm64
             dist/tesla-ble-link-linux-armv7
             dist/tesla-ble-link-linux-amd64
             dist/SHA256SUMS
+            install.sh
             deploy/tesla-ble-link.toml.example
             deploy/systemd/tesla-ble-link.service
